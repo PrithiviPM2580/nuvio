@@ -1,16 +1,42 @@
 {
-  "name": "server",
-  "module": "index.ts",
-  "type": "module",
-  "private": true,
-  "scripts": {
-    "dev": "bun --watch src/index.ts",
-    "typecheck": "bun check"
-  },
-  "devDependencies": {
-    "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^7"
-  }
+	"name": "server",
+	"module": "index.ts",
+	"type": "module",
+	"private": true,
+	"scripts": {
+		"dev": "bun --watch src/index.ts",
+		"lint": "biome lint --write",
+		"format": " biome format --write",
+		"check": "biome check --write",
+		"typecheck": "bun check"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.9",
+		"@types/bun": "latest",
+		"@types/cookie-parser": "^1.4.10",
+		"@types/cors": "^2.8.19",
+		"@types/express": "^5.0.6",
+		"@types/morgan": "^1.9.10",
+		"@types/multer": "^2.3.0",
+		"@types/node": "^26.6.11"
+	},
+	"peerDependencies": {
+		"typescript": "^7"
+	},
+	"dependencies": {
+		"better-auth": "^1.7.29",
+		"better-auth-mongoose": "^0.1.2",
+		"cookie-parser": "^1.4.7",
+		"cors": "^2.8.6",
+		"dotenv": "^18.0.10",
+		"express": "^5.3.0",
+		"express-rate-limit": "^8.7.5",
+		"helmet": "^8.3.0",
+		"http-status": "^2.1.0",
+		"mongoose": "^9.13.1",
+		"morgan": "^1.12.1",
+		"multer": "^2.5.0",
+		"zod": "^4.6.7",
+		"zod-express-validator": "^0.1.0"
+	}
 }
