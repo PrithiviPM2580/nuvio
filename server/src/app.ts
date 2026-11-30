@@ -1,7 +1,7 @@
-import express, { type Application } from "express";
-import morgan from "morgan";
-import helmet from "helmet";
 import cors from "cors";
+import express, { type Application } from "express";
+import helmet from "helmet";
+import morgan from "morgan";
 
 const app: Application = express();
 
