@@ -6,6 +6,8 @@ export const envSchema = z.object({
 		.enum(["development", "production", "test"])
 		.default("development"),
 	MONGODB_URI: z.string().min(1, "MONGODB_URI is required"),
+	BETTER_AUTH_SECRET: z.string().min(1, "BETTER_AUTH_SECRET is required"),
+	BETTER_AUTH_URL: z.string().url("BETTER_AUTH_URL must be a valid URL"),
 });
 
 export type EnvSchema = z.infer<typeof envSchema>;
