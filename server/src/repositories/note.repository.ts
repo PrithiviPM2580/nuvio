@@ -1,5 +1,9 @@
 import Note, { type NoteDocument } from "@/models/note.model";
-import type { CreateNoteInput, GetNotesInput } from "@/schema/note.schema";
+import type {
+	CreateNoteInput,
+	GetNoteByIdInput,
+	GetNotesInput,
+} from "@/schema/note.schema";
 
 export const createNote = async (
 	userId: string,
@@ -26,4 +30,11 @@ export const getNotes = async (
 	]);
 
 	return { notes, total, skip };
+};
+
+export const getNoteById = async (
+	userId: string,
+	params: GetNoteByIdInput["params"],
+): Promise<NoteDocument | null> => {
+	return Note.findOne({ _id: params.id, userId });
 };

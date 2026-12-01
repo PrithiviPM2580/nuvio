@@ -1,8 +1,14 @@
 import { validateRequest } from "@/middlewares/validate-request.middleware";
-import { createNoteSchema, getNotesSchema } from "@/schema/note.schema";
+import {
+	createNoteSchema,
+	getNoteByIdSchema,
+	getNotesSchema,
+} from "@/schema/note.schema";
 
 export const createNoteValidator = validateRequest(createNoteSchema);
 export const getNotesValidator = validateRequest(getNotesSchema);
+export const getNoteByIdValidator = validateRequest(getNoteByIdSchema);
 
 export type CreateNoteValidator = typeof createNoteValidator;
 export type GetNotesValidator = typeof getNotesValidator;
+export type GetNoteByIdValidator = typeof getNoteByIdValidator;

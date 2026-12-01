@@ -10,6 +10,10 @@ export const noteSchema = z.object({
 	updatedAt: z.iso.datetime(),
 });
 
+export const noteParamsSchema = z.object({
+	id: z.string().trim().min(1, { message: "Note ID is required" }),
+});
+
 export const createNoteSchema = {
 	body: z.object({
 		title: z.string().trim().min(1, { message: "Title is required" }),
@@ -40,6 +44,16 @@ export const getNotesSchema = {
 	}),
 };
 
+export const getNoteByIdSchema = {
+	params: noteParamsSchema,
+	res: z.object({
+		success: z.boolean(),
+		message: z.string(),
+		data: noteSchema,
+	}),
+};
+
 export type NoteSchema = z.infer<typeof noteSchema>;
 export type CreateNoteInput = InferSchemas<typeof createNoteSchema>;
 export type GetNotesInput = InferSchemas<typeof getNotesSchema>;
+export type GetNoteByIdInput = InferSchemas<typeof getNoteByIdSchema>;

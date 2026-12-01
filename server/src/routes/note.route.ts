@@ -4,6 +4,7 @@ import { requireAuth } from "@/middlewares/auth.middleware";
 import { noteRateLimiter } from "@/middlewares/rate-limiting.middleware";
 import {
 	createNoteValidator,
+	getNoteByIdValidator,
 	getNotesValidator,
 } from "@/validator/note.validator";
 
@@ -22,6 +23,14 @@ noteRouter.post(
 	noteRateLimiter,
 	createNoteValidator,
 	noteController.createNote,
+);
+
+noteRouter.get(
+	"/:id",
+	requireAuth,
+	noteRateLimiter,
+	getNoteByIdValidator,
+	noteController.getNoteById,
 );
 
 export default noteRouter;

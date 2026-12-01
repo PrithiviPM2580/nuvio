@@ -1,6 +1,7 @@
 import * as noteRepository from "@/repositories/note.repository";
 import type {
 	CreateNoteInput,
+	GetNoteByIdInput,
 	GetNotesInput,
 	NoteSchema,
 } from "@/schema/note.schema";
@@ -35,4 +36,17 @@ export const getNotes = async (
 		skip,
 		totalPages,
 	};
+};
+
+export const getNoteById = async (
+	userId: string,
+	params: GetNoteByIdInput["params"],
+): Promise<NoteSchema> => {
+	const note = await noteRepository.getNoteById(userId, params);
+
+	if (!note) {
+		throw new Error("Note not found");
+	}
+
+	return serialize(note);
 };
