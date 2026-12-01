@@ -1,4 +1,5 @@
 import { Router } from "express";
+import chatRouter from "./chat.route";
 import noteRouter from "./note.route";
 
 const router = Router();
@@ -12,6 +13,7 @@ router.get("/health", (_req, res) => {
 });
 
 router.use("/api/notes", noteRouter);
+router.use("/api/chats", chatRouter);
 
 router.use((_req, res) => {
 	res.status(404).json({ error: "Not Found" });

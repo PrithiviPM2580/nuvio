@@ -14,8 +14,9 @@ import { webSearch } from "@/ai/tools/web-search.tool";
 import { generateTitleForUserMessage } from "@/ai/util";
 import * as chatRepository from "@/repositories/chat.repository";
 import * as messageRepository from "@/repositories/message.repository";
-import type { CreateChatInput } from "@/schema/chat.schema";
+import type { CreateChatInput, GetChatByIdInput } from "@/schema/chat.schema";
 import { AppError } from "@/utils/app-error.util";
+import { serialize } from "@/utils/serialize.util";
 
 export const sendMessage = async (
 	userId: string,
@@ -73,4 +74,43 @@ export const sendMessage = async (
 	});
 
 	return result;
+};
+
+export const getChats = async (userId: string) => {
+	const chats = await chatRepository.getChats(userId);
+
+	if (!chats) {
+		throw AppError.notFound("No chats found for the user");
+	}
+
+	return serialize(chats);
+};
+
+export const getChatById = async (
+	userId: string,
+	input: GetChatByIdInput["params"],
+) => {
+	const chat = await chatRepository.getChat(userId, input.id);
+
+	if (!chat) {
+		throw AppError.notFound("Chat not found");
+	}
+
+	const messages = await messageRepository.getMessages(input.id);
+
+	const uiMessage: UIMessage[] = messages.map((m) => ({
+		id: m._id.toString(),
+		role: m.role,
+		parts: m.parts as UIMessagePart<any, any>[],
+		metadata: {
+			createdAt: m.createdAt,
+		},
+	}));
+
+	const chatWithMessages = {
+		...chat,
+		messages: uiMessage,
+	};
+
+	return serialize(chatWithMessages);
 };

@@ -2,7 +2,7 @@ import type { UIMessage } from "ai";
 import Message, { type MessageRole } from "@/models/messaage.model";
 
 export const getMessages = async (chatId: string) => {
-	return Message.find({ chatId }).sort({ createdAt: -1 });
+	return Message.find({ chatId }).sort({ createdAt: 1 });
 };
 
 export const createMessage = async (input: {

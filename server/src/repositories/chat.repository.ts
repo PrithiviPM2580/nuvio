@@ -26,3 +26,7 @@ export const createChat = async (
 export const getChatById = async (chatId: string) => {
 	return Chat.findById(chatId);
 };
+
+export const getChats = async (userId: string) => {
+	return Chat.find({ userId }).sort({ createdAt: -1 });
+};
