@@ -4,6 +4,7 @@ import type {
 	GetNoteByIdInput,
 	GetNotesInput,
 	NoteSchema,
+	UpdateNoteInput,
 } from "@/schema/note.schema";
 import { serialize } from "@/utils/serialize.util";
 
@@ -43,6 +44,20 @@ export const getNoteById = async (
 	params: GetNoteByIdInput["params"],
 ): Promise<NoteSchema> => {
 	const note = await noteRepository.getNoteById(userId, params);
+
+	if (!note) {
+		throw new Error("Note not found");
+	}
+
+	return serialize(note);
+};
+
+export const updateNote = async (
+	userId: string,
+	params: UpdateNoteInput["params"],
+	input: UpdateNoteInput["body"],
+): Promise<NoteSchema> => {
+	const note = await noteRepository.updateNote(userId, params, input);
 
 	if (!note) {
 		throw new Error("Note not found");

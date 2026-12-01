@@ -3,6 +3,7 @@ import type {
 	CreateNoteInput,
 	GetNoteByIdInput,
 	GetNotesInput,
+	UpdateNoteInput,
 } from "@/schema/note.schema";
 import * as noteService from "@/services/note.service";
 import type { Controller } from "@/types/index.type";
@@ -12,6 +13,7 @@ import type {
 	CreateNoteValidator,
 	GetNoteByIdValidator,
 	GetNotesValidator,
+	UpdateNoteValidator,
 } from "@/validator/note.validator";
 
 export const createNote: Controller<CreateNoteValidator> = async (req, res) => {
@@ -61,6 +63,22 @@ export const getNoteById: Controller<GetNoteByIdValidator> = async (
 	sendResponse<GetNoteByIdInput["res"]["data"]>(res, {
 		statusCode: status.OK,
 		message: "Note fetched successfully",
+		data: note,
+	});
+};
+
+export const updateNote: Controller<UpdateNoteValidator> = async (req, res) => {
+	const userId = req.auth?.user.id;
+
+	if (!userId) {
+		throw AppError.unAuthorized("User not authorized to update note");
+	}
+
+	const note = await noteService.updateNote(userId, req.params, req.body);
+
+	sendResponse<UpdateNoteInput["res"]["data"]>(res, {
+		statusCode: status.OK,
+		message: "Note updated successfully",
 		data: note,
 	});
 };

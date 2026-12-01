@@ -6,6 +6,7 @@ import {
 	createNoteValidator,
 	getNoteByIdValidator,
 	getNotesValidator,
+	updateNoteValidator,
 } from "@/validator/note.validator";
 
 const noteRouter = Router();
@@ -31,6 +32,14 @@ noteRouter.get(
 	noteRateLimiter,
 	getNoteByIdValidator,
 	noteController.getNoteById,
+);
+
+noteRouter.patch(
+	"/:id",
+	requireAuth,
+	noteRateLimiter,
+	updateNoteValidator,
+	noteController.updateNote,
 );
 
 export default noteRouter;

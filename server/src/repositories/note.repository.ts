@@ -3,6 +3,7 @@ import type {
 	CreateNoteInput,
 	GetNoteByIdInput,
 	GetNotesInput,
+	UpdateNoteInput,
 } from "@/schema/note.schema";
 
 export const createNote = async (
@@ -37,4 +38,16 @@ export const getNoteById = async (
 	params: GetNoteByIdInput["params"],
 ): Promise<NoteDocument | null> => {
 	return Note.findOne({ _id: params.id, userId });
+};
+
+export const updateNote = async (
+	userId: string,
+	params: UpdateNoteInput["params"],
+	input: UpdateNoteInput["body"],
+): Promise<NoteDocument | null> => {
+	return Note.findOneAndUpdate(
+		{ _id: params.id, userId },
+		{ $set: input },
+		{ new: true, runValidators: true },
+	);
 };

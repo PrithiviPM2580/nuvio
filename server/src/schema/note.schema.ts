@@ -53,7 +53,29 @@ export const getNoteByIdSchema = {
 	}),
 };
 
+export const updateNoteSchema = {
+	body: z.object({
+		title: z
+			.string()
+			.trim()
+			.min(1, { message: "Title is required" })
+			.optional(),
+		content: z
+			.string()
+			.trim()
+			.min(1, { message: "Content is required" })
+			.optional(),
+	}),
+	params: noteParamsSchema,
+	res: z.object({
+		success: z.boolean(),
+		message: z.string(),
+		data: noteSchema,
+	}),
+};
+
 export type NoteSchema = z.infer<typeof noteSchema>;
 export type CreateNoteInput = InferSchemas<typeof createNoteSchema>;
 export type GetNotesInput = InferSchemas<typeof getNotesSchema>;
 export type GetNoteByIdInput = InferSchemas<typeof getNoteByIdSchema>;
+export type UpdateNoteInput = InferSchemas<typeof updateNoteSchema>;
