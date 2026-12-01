@@ -27,3 +27,10 @@ export const noteRateLimiter = rateLimit({
 	limit: 100,
 	skip: () => ENV.NODE_ENV === "development",
 });
+
+export const chatRateLimiter = rateLimit({
+	...rateLimitOptions,
+	windowMs: 60 * 1000,
+	limit: 10,
+	skip: () => ENV.NODE_ENV === "development",
+});

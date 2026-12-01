@@ -1,0 +1,34 @@
+### Note API Test File
+
+@baseUrl = http://localhost:3000
+@authPath = /api/notes
+@id=6b0ecc20066b4ad9aa51da8b
+
+### Create Note (Authenticated)
+POST {{baseUrl}}{{authPath}}
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{
+    "title": "Sample Note",
+    "content": "This is a sample note content."
+}
+
+### Get All Notes (Authenticated)
+GET {{baseUrl}}{{authPath}}
+
+### Get Note by ID (Authenticated)
+GET {{baseUrl}}{{authPath}}/{{id}}
+
+### Update Note by ID (Authenticated)
+PATCH  {{baseUrl}}{{authPath}}/{{id}}
+Origin: http://localhost:3000
+Content-Type: application/json
+
+{
+    "title": "Updated Note Title",
+    "content": "This is the updated content of the note."
+}
+
+### Delete Note by ID (Authenticated)
+DELETE {{baseUrl}}{{authPath}}/{{id}}   

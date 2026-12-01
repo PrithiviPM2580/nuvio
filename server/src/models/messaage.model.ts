@@ -4,7 +4,7 @@ export type MessageRole = "user" | "assistant" | "system";
 
 export interface IMessage {
 	role: MessageRole;
-	parts: unknown;
+	parts: unknown[];
 	chatId: Types.ObjectId;
 	createdAt: Date;
 	updatedAt: Date;
@@ -20,9 +20,10 @@ const messageSchema = new Schema<IMessage>(
 			required: true,
 		},
 		parts: {
-			type: Schema.Types.Mixed,
+			type: [Schema.Types.Mixed],
 			required: true,
 		},
+
 		chatId: {
 			type: Schema.Types.ObjectId,
 			ref: "Chat",
