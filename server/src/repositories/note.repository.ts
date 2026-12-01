@@ -1,0 +1,29 @@
+import Note, { type NoteDocument } from "@/models/note.model";
+import type { CreateNoteInput, GetNotesInput } from "@/schema/note.schema";
+
+export const createNote = async (
+	userId: string,
+	input: CreateNoteInput["body"],
+): Promise<NoteDocument> => {
+	return Note.create({
+		title: input.title,
+		content: input.content,
+		userId,
+	});
+};
+
+export const getNotes = async (
+	userId: string,
+	input: GetNotesInput["query"],
+): Promise<{ notes: NoteDocument[]; total: number; skip: number }> => {
+	const { page, limit } = input;
+
+	const skip = (page - 1) * limit;
+
+	const [notes, total] = await Promise.all([
+		Note.find({ userId }).sort({ createdAt: -1 }).skip(skip).limit(limit),
+		Note.countDocuments({ userId }),
+	]);
+
+	return { notes, total, skip };
+};
