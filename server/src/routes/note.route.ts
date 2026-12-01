@@ -4,6 +4,7 @@ import { requireAuth } from "@/middlewares/auth.middleware";
 import { noteRateLimiter } from "@/middlewares/rate-limiting.middleware";
 import {
 	createNoteValidator,
+	deleteNoteValidator,
 	getNoteByIdValidator,
 	getNotesValidator,
 	updateNoteValidator,
@@ -40,6 +41,14 @@ noteRouter.patch(
 	noteRateLimiter,
 	updateNoteValidator,
 	noteController.updateNote,
+);
+
+noteRouter.delete(
+	"/:id",
+	requireAuth,
+	noteRateLimiter,
+	deleteNoteValidator,
+	noteController.deleteNote,
 );
 
 export default noteRouter;

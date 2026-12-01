@@ -1,6 +1,7 @@
 import status from "http-status";
 import type {
 	CreateNoteInput,
+	DeleteNoteInput,
 	GetNoteByIdInput,
 	GetNotesInput,
 	UpdateNoteInput,
@@ -11,6 +12,7 @@ import { sendResponse } from "@/utils/api-response.util";
 import { AppError } from "@/utils/app-error.util";
 import type {
 	CreateNoteValidator,
+	DeleteNoteValidator,
 	GetNoteByIdValidator,
 	GetNotesValidator,
 	UpdateNoteValidator,
@@ -80,5 +82,20 @@ export const updateNote: Controller<UpdateNoteValidator> = async (req, res) => {
 		statusCode: status.OK,
 		message: "Note updated successfully",
 		data: note,
+	});
+};
+
+export const deleteNote: Controller<DeleteNoteValidator> = async (req, res) => {
+	const userId = req.auth?.user.id;
+
+	if (!userId) {
+		throw AppError.unAuthorized("User not authorized to delete note");
+	}
+
+	await noteService.deleteNote(userId, req.params);
+
+	sendResponse<DeleteNoteInput["res"]>(res, {
+		statusCode: status.OK,
+		message: "Note deleted successfully",
 	});
 };

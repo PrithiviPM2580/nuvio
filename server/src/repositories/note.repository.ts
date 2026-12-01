@@ -1,6 +1,7 @@
 import Note, { type NoteDocument } from "@/models/note.model";
 import type {
 	CreateNoteInput,
+	DeleteNoteInput,
 	GetNoteByIdInput,
 	GetNotesInput,
 	UpdateNoteInput,
@@ -50,4 +51,11 @@ export const updateNote = async (
 		{ $set: input },
 		{ new: true, runValidators: true },
 	);
+};
+
+export const deleteNote = async (
+	userId: string,
+	params: DeleteNoteInput["params"],
+): Promise<NoteDocument | null> => {
+	return Note.findOneAndDelete({ _id: params.id, userId });
 };

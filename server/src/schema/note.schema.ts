@@ -74,8 +74,17 @@ export const updateNoteSchema = {
 	}),
 };
 
+export const deleteNoteSchema = {
+	params: noteParamsSchema,
+	res: z.object({
+		success: z.boolean(),
+		message: z.string(),
+	}),
+};
+
 export type NoteSchema = z.infer<typeof noteSchema>;
 export type CreateNoteInput = InferSchemas<typeof createNoteSchema>;
 export type GetNotesInput = InferSchemas<typeof getNotesSchema>;
 export type GetNoteByIdInput = InferSchemas<typeof getNoteByIdSchema>;
 export type UpdateNoteInput = InferSchemas<typeof updateNoteSchema>;
+export type DeleteNoteInput = InferSchemas<typeof deleteNoteSchema>;

@@ -1,6 +1,7 @@
 import * as noteRepository from "@/repositories/note.repository";
 import type {
 	CreateNoteInput,
+	DeleteNoteInput,
 	GetNoteByIdInput,
 	GetNotesInput,
 	NoteSchema,
@@ -64,4 +65,15 @@ export const updateNote = async (
 	}
 
 	return serialize(note);
+};
+
+export const deleteNote = async (
+	userId: string,
+	params: DeleteNoteInput["params"],
+): Promise<void> => {
+	const note = await noteRepository.deleteNote(userId, params);
+
+	if (!note) {
+		throw new Error("Note not found");
+	}
 };
