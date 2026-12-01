@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { connectToDatabase } from "@/config/database.config";
 import { ENV } from "@/config/env.config";
 import app from "./app";
